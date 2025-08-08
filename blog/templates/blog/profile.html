@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="{% static 'blog/css/styles.css' %}">
+</head>
+<body>
+    {% include 'blog/base.html' %}
+    
+    <div class="container">
+        <h1>User Profile</h1>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Update Profile</button>
+        </form>
+        
+        <h2>Your Posts</h2>
+        <ul>
+            {% for post in user.posts.all %}
+                <li><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></li>
+            {% empty %}
+                <li>No posts found.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <script src="{% static 'blog/js/scripts.js' %}"></script>
+</body>
+</html>
